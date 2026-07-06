@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a237e;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="url"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #1a237e;
+            box-shadow: 0 0 5px rgba(26,35,126,0.2);
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+        }
+        .btn-submit {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-submit:hover {
+            background: #388E3C;
+        }
+        .btn-back {
+            background: #666;
+            color: white;
+        }
+        .btn-back:hover {
+            background: #555;
+        }
+        .required {
+            color: #f44336;
+        }
+        .hint {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .current-image {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 6px;
+        }
+        .current-image img {
+            max-width: 100px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ Edit Student</h1>
+        
+        <form action="/edit-student/<%= student.StudentID %>" method="POST">
+            <div class="form-group">
+                <label>Student Name <span class="required">*</span></label>
+                <input type="text" name="name" value="<%= student.name %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label>D.O.B <span class="required">*</span></label>
+                <input type="date" name="dob" value="<%= student.formattedDate %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Contact <span class="required">*</span></label>
+                <input type="text" name="contact" value="<%= student.contact %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="url" name="image" value="<%= student.image || '' %>" placeholder="https://example.com/image.jpg">
+                <div class="hint">Optional - Enter a URL for the student's image</div>
+                <% if (student.image && student.image.trim()) { %>
+                    <div class="current-image">
+                        <p>Current Image:</p>
+                        <img src="<%= student.image %>" alt="Current image">
+                    </div>
+                <% } %>
+            </div>
+            
+            <div class="btn-group">
+                <button type="submit" class="btn btn-submit">💾 Update Student</button>
+                <a href="/" class="btn btn-back">← Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
